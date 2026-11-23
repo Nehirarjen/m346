@@ -1,0 +1,26 @@
+
+#cloud-config
+
+users: # Liste der Benutzer, die beim ersten Start erstellt oder beibehalten werden
+  - default # Standardbenutzer ubuntu beibehalten
+  - name: nehir # Zusätzlichen Benutzer nehir erstellen
+    groups: [sudo] # Benutzer zur sudo-Gruppe hinzufügen
+    sudo: "ALL=(ALL) NOPASSWD:ALL" # sudo ohne Passwortabfrage erlauben
+    shell: /bin/bash # Bash als Standard-Shell festlegen
+    lock_passwd: true # Passwortanmeldung für diesen Benutzer sperren
+
+package_update: true # Paketlisten vor der Installation aktualisieren
+
+packages: # Liste der zusätzlich zu installierenden Pakete
+  - htop # Prozessmonitor htop installieren
+
+write_files: # Eigene Datei automatisch erstellen
+  - path: /tmp/nehir-info.txt # Speicherort der Datei
+    owner: root:root # Root als Eigentümer festlegen
+    permissions: '0644' # Leserechte für alle Benutzer vergeben
+    content: | # Inhalt der Datei
+      Diese Datei wurde mit cloud-init erstellt.
+      Sie gehoert zur Konfiguration von Nehir.
+
+runcmd: # Eigene Befehle nach der Konfiguration ausführen
+  - bash -lc 'echo "Cloud-init runcmd ausgeführt am $(date)" > /home/ubuntu/runcmd-nachweis.txt' # Zeitstempel in eine Nachweisdatei schreiben
