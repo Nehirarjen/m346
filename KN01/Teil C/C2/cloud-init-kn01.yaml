@@ -8,6 +8,8 @@ users: # Liste der Benutzer, die beim ersten Start erstellt oder beibehalten wer
     sudo: "ALL=(ALL) NOPASSWD:ALL" # sudo ohne Passwortabfrage erlauben
     shell: /bin/bash # Bash als Standard-Shell festlegen
     lock_passwd: true # Passwortanmeldung für diesen Benutzer sperren
+    ssh_authorized_keys:
+      ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDFFwzeqLVZFdjCcEd/nPjhUkCNSJ0c8g1UNXAoQURTPfb9kVr16wqzZKJpOty8hKgW4ufpke1eYYKu294C0aje9j7V/QG+eZINF2i5+Vqv4b2L/kUL/IOAow6QWfj+wb/dTfskVy/MH0AaejQ1N/cyC9wqAPmaDsDqcSAZo8poiIbu7V84EPMCReQ7mJ0C2MpmvF+H4CetEtetY7UlhqoABKxomzu2vapDM1PGaa2bA8G2har7KNbXxBoqWxx9EpAeq6TWsLMNmpCgsDMVaybv6SnYFwf8KvSr/+lvMuWgg1/aJzECaPSl2MvW9fhXpXRWSRQYnjXOIjHvvPE1ABZn
 
 package_update: true # Paketlisten vor der Installation aktualisieren
 
